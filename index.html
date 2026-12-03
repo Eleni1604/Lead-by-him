@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173f35">
+<title>Lead by him 🥰</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--green:#173f35;--green2:#285b4c;--cream:#f7f4eb;--paper:#fffdf7;--gold:#c9a96a;--ink:#24352f;--muted:#748078;--line:#e7e3d8;--pink:#efe3dc}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(145deg,#173f35,#2b6251);color:white;padding:25px 20px 24px;border-radius:0 0 26px 26px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d7c79f;font-weight:700}
+h1{font-family:Georgia,serif;font-size:29px;font-weight:500;margin:7px 0}
+header p{margin:0;color:#e3ece6;font-size:13px;line-height:1.5}
+main{max-width:720px;margin:auto;padding:15px 14px 90px}
+.quote{font-family:Georgia,serif;font-style:italic;color:#e9ddc1;margin-top:16px;font-size:14px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:12px 0 15px;position:sticky;top:0;background:var(--cream);z-index:3}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:22px;padding:10px 14px;white-space:nowrap;font-weight:650}
+.tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 13px;box-shadow:0 3px 12px #283b2c08}
+h2{font-family:Georgia,serif;font-weight:500;font-size:22px;margin:0 0 12px;color:var(--green)}
+h3{font-size:14px;margin:14px 0 8px;color:var(--green)}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.progress{height:9px;background:#e9e7dd;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.big{font-size:30px;color:var(--green);font-family:Georgia,serif}
+.check{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.check:last-child{border:0}.check input{width:19px;height:19px;accent-color:var(--green);margin:1px 0 0}
+.check.done span{text-decoration:line-through;color:#8b968e}
+input[type=text],textarea,select,input[type=time]{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink);font:inherit}
+textarea{min-height:95px;resize:vertical}
+.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:11px 14px;font-weight:650}
+.btn.secondary{background:#e9eee8;color:var(--green)}.btn.danger{background:#f3e6e0;color:#8a493a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f2f0e7;border-radius:14px;padding:13px}.stat small{color:var(--muted)}
+.schedule{display:grid;grid-template-columns:85px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.schedule time{color:var(--gold);font-weight:700;font-size:13px}
+.reward{border-radius:14px;background:#f3eee1;padding:14px;margin:9px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:600px){header{padding:32px max(22px,calc((100% - 680px)/2))}main{padding-top:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">A gentle rhythm for every day</div>
+ <h1>Lead by him 🥰</h1>
+ <p>Faith · Discipline · Wisdom · Purpose</p>
+ <div class="quote">“Commit your work to the Lord, and your plans will be established.” — Proverbs 16:3</div>
+</header>
+<main>
+ <nav class="tabs" aria-label="App sections">
+  <button class="active" data-tab="home">Today</button><button data-tab="timetable">Timetable</button><button data-tab="study">Study</button><button data-tab="spiritual">Spiritual</button><button data-tab="progress">Progress</button>
+ </nav>
+ <section id="home" class="panel active">
+  <div class="card">
+   <div class="row"><div><div class="muted" id="dateLine">TODAY</div><h2 style="margin:4px 0">Welcome back</h2></div><div class="big" id="percent">0%</div></div>
+   <div class="progress"><span id="bar"></span></div>
+   <div class="muted" id="count">0 of 11 daily habits completed</div>
+  </div>
+  <div class="card">
+   <h2>My focus today</h2><input id="focus" type="text" placeholder="What matters most today?">
+  </div>
+  <div class="card"><h2>Daily habits</h2><div id="dailyList"></div></div>
+  <div class="card"><h2>Daily reflection</h2><textarea id="reflection" placeholder="What went well? What would I like to improve tomorrow?"></textarea><p class="muted">Be honest and kind to yourself. A difficult day is not a failed life.</p></div>
+ </section>
+ <section id="timetable" class="panel">
+  <div class="card"><h2>A balanced day</h2><p class="muted">A flexible starting plan. Move activities around your actual AAU, Zema and Qene class times.</p>
+   <div class="schedule"><time>9:00 AM</time><div><b>Wake up & morning prayer</b><div class="muted">Wash, get ready and have breakfast.</div></div></div>
+   <div class="schedule"><time>Morning</time><div><b>AAU priority</b><div class="muted">Attend classes or focus on university study.</div></div></div>
+   <div class="schedule"><time>Midday</time><div><b>Lunch & rest</b><div class="muted">Take a proper break and attend scheduled lessons.</div></div></div>
+   <div class="schedule"><time>Afternoon</time><div><b>Zema / Qene / English</b><div class="muted">Follow your class timetable; practise speaking English.</div></div></div>
+   <div class="schedule"><time>Evening</time><div><b>Church & spiritual time</b><div class="muted">Personal prayer, Bible reading and dinner.</div></div></div>
+   <div class="schedule"><time>Night</time><div><b>Reading & prepare for tomorrow</b><div class="muted">Read, reflect, pray and rest.</div></div></div>
+  </div>
+  <div class="card"><h2>My own commitments</h2><p class="muted">Add a class, appointment or task for today.</p><input id="taskName" type="text" placeholder="e.g. Logic class"><div style="height:8px"></div><div class="row"><input id="taskTime" type="time"><button class="btn" id="addTask">Add</button></div><div id="customTasks"></div></div>
+ </section>
+ <section id="study" class="panel">
+  <div class="card"><h2>Study centre</h2><p class="muted">University comes first when planning study time. Keep each session focused and realistic.</p>
+   <h3>AAU · University</h3><div id="aauList"></div>
+   <h3>Zema</h3><div id="zemaList"></div>
+   <h3>Qene</h3><div id="qeneList"></div>
+   <h3>English speaking</h3><div id="englishList"></div>
+  </div>
+  <div class="card"><h2>Study note</h2><textarea id="studyNote" placeholder="What am I learning? What should I review next?"></textarea></div>
+ </section>
+ <section id="spiritual" class="panel">
+  <div class="card"><h2>Spiritual life</h2><p class="muted">Make room for prayer, Scripture, church and learning without turning faith into a race to finish tasks.</p><div id="spiritualList"></div></div>
+  <div class="card"><h2>Optional nourishment</h2><div id="optionalList"></div><p class="muted">Sermons, Church history and spiritual films can be rotated through the week. They do not all need to happen daily.</p></div>
+ </section>
+ <section id="progress" class="panel">
+  <div class="card"><h2>My progress</h2><div class="grid"><div class="stat"><small>Today</small><div class="big" id="progressPercent">0%</div></div><div class="stat"><small>Habits checked</small><div class="big" id="progressCount">0/11</div></div></div><div class="progress"><span id="progressBar"></span></div><p id="encouragement" class="muted">Start with one small action. Every step matters.</p></div>
+  <div class="card"><h2>Gentle rewards</h2><div class="reward">25% · Getting started — take a refreshing pause.</div><div class="reward">50% · Steady effort — enjoy a favourite activity.</div><div class="reward">75% · Strong progress — take some guilt-free rest.</div><div class="reward">100% · A full day — celebrate your consistency.</div><p class="muted">No punishments for unfinished tasks. Review, adjust and begin again.</p><button class="btn secondary" id="reset">Reset today's checklist</button></div>
+  <div class="card"><h2>Progress history</h2><p class="muted" id="history">Your completed days will appear here as you use the app.</p><button class="btn secondary" id="saveDay">Save today's result</button></div>
+ </section>
+ <footer>Your journey is built one faithful step at a time. 🌿<br>Data is saved on this device.</footer>
+</main>
+<script>
+const groups={
+ daily:[['morning','Morning prayer'],['bible','Bible reading'],['church','Personal prayer at church'],['evening','Prayer before sleeping'],['aau','AAU study'],['zema','Zema study or class'],['qene','Qene study or class'],['english','English speaking practice'],['book','Read a book'],['tutor','Tutoring job search or work'],['social','Stay within my social-media limit']],
+ aau:[['aau','Study today’s university lesson'],['aauReview','Review notes and solve practice questions']],
+ zema:[['zema','Attend or study Zema']],
+ qene:[['qene','Attend or study Qene']],
+ english:[['english','Practise speaking English aloud']],
+ spiritual:[['morning','Morning prayer'],['bible','Read the Bible and reflect'],['church','Visit church for personal prayer'],['evening','Prayer before sleeping']],
+ optional:[['sermon','Listen to a sermon or spiritual podcast'],['saints','Read about a saint or Church history'],['movie','Watch a spiritual movie (occasionally)']]
+};
+const today=()=>new Date().toISOString().slice(0,10), key='lbh-'+today();
+let state=JSON.parse(localStorage.getItem(key)||'{}');
+function save(){localStorage.setItem(key,JSON.stringify(state));updateProgress()}
+function renderChecks(id,items){document.getElementById(id).innerHTML=items.map(([k,label])=>`<label class="check ${state[k]?'done':''}"><input type="checkbox" data-key="${k}" ${state[k]?'checked':''}><span>${label}</span></label>`).join('')}
+function updateProgress(){let keys=groups.daily.map(x=>x[0]),n=keys.filter(k=>state[k]).length,p=Math.round(n/keys.length*100);['percent','progressPercent'].forEach(id=>document.getElementById(id).textContent=p+'%');['count'].forEach(id=>document.getElementById(id).textContent=`${n} of ${keys.length} daily habits completed`);document.getElementById('progressCount').textContent=n+'/'+keys.length;['bar','progressBar'].forEach(id=>document.getElementById(id).style.width=p+'%');document.getElementById('encouragement').textContent=p===100?'A day of faithful effort. Celebrate in a meaningful way.':p>=75?'Strong progress. Remember to rest, too.':p>=50?'Steady effort. Keep taking one step at a time.':p>=25?'You are building momentum. Keep going gently.':'Start with one small action. Every step matters.'}
+function renderAll(){renderChecks('dailyList',groups.daily);renderChecks('aauList',groups.aau);renderChecks('zemaList',groups.zema);renderChecks('qeneList',groups.qene);renderChecks('englishList',groups.english);renderChecks('spiritualList',groups.spiritual);renderChecks('optionalList',groups.optional);document.getElementById('focus').value=state.focus||'';document.getElementById('reflection').value=state.reflection||'';document.getElementById('studyNote').value=state.studyNote||'';document.getElementById('dateLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});renderTasks();updateProgress()}
+document.addEventListener('change',e=>{if(e.target.matches('[data-key]')){state[e.target.dataset.key]=e.target.checked;save();renderAll()}});
+['focus','reflection','studyNote'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{state[id]=e.target.value;save()}));
+let tasks=JSON.parse(localStorage.getItem('lbh-tasks')||'[]');
+function renderTasks(){document.getElementById('customTasks').innerHTML=tasks.map((t,i)=>`<div class="check"><span>${t.time||''} · ${escapeHtml(t.name)}</span><button class="btn danger" data-remove="${i}">Remove</button></div>`).join('')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('addTask').onclick=()=>{let name=document.getElementById('taskName').value.trim();if(!name)return;tasks.push({name,time:document.getElementById('taskTime').value});localStorage.setItem('lbh-tasks',JSON.stringify(tasks));document.getElementById('taskName').value='';renderTasks()};
+document.addEventListener('click',e=>{if(e.target.dataset.remove!==undefined){tasks.splice(+e.target.dataset.remove,1);localStorage.setItem('lbh-tasks',JSON.stringify(tasks));renderTasks()}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+document.getElementById('reset').onclick=()=>{if(confirm('Reset today’s checklist? Your notes and timetable tasks will remain.')){state={focus:state.focus,reflection:state.reflection,studyNote:state.studyNote};save();renderAll()}};
+document.getElementById('saveDay').onclick=()=>{let hist=JSON.parse(localStorage.getItem('lbh-history')||'{}');hist[today()]=Math.round(groups.daily.filter(x=>state[x[0]]).length/groups.daily.length*100);localStorage.setItem('lbh-history',JSON.stringify(hist));document.getElementById('history').textContent=Object.entries(hist).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,p])=>`${d}: ${p}%`).join(' · ')};
+let hist=JSON.parse(localStorage.getItem('lbh-history')||'{}');if(Object.keys(hist).length)document.getElementById('history').textContent=Object.entries(hist).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,p])=>`${d}: ${p}%`).join(' · ');
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
